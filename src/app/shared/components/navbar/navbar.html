@@ -1,0 +1,20 @@
+<nav>
+  <h2>Catálogo Productos
+en Imega Ventus</h2>
+
+<button mat-button [matMenuTriggerFor]="menu" class="language">
+  {{ selectedLanguage.flag }} {{ selectedLanguage.label }}
+</button>
+
+<mat-menu #menu="matMenu">
+  @for (lang of languages; track lang.code) {
+    <button mat-menu-item (click)="selectLanguage(lang)">
+      {{ lang.flag }} {{ lang.label }}
+    </button>
+  }
+</mat-menu>
+
+  <button class="carrito-btn" (click)="openCart()"  [matBadge]="cartCount" [matBadgeHidden]="cartCount === 0">
+   <mat-icon>shopping_cart </mat-icon>
+  </button>
+</nav>

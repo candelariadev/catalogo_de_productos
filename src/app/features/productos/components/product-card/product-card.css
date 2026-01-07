@@ -1,0 +1,108 @@
+.product-card {
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+
+  .badge {
+    background-color: #ff6600;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    width: max-content;
+  }
+
+  .providers {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+
+  .provider {
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+
+  .primary-provider {
+    color: #1b8f3c;
+    font-weight: 600;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+  }
+
+  .price {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+
+    .final {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff6600;
+    }
+
+    .normal {
+      font-size: 18px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .discount {
+      background-color: #e6f7ff;
+      color: #0066cc;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  }
+
+  .select button.active {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+    color: #fff;
+  }
+
+  .quantity-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+
+    .quantity-option {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+  }
+}

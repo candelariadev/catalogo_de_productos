@@ -1,0 +1,50 @@
+<header>
+
+  <h1>Productos Profesional</h1>
+  <h2>Productos seleccionados, sobre<span> precio normal</span></h2>
+
+
+</header>
+<main>
+
+
+
+
+  <nav class="categories">
+    @for (cat of [
+    ProductCategory.REFRIGERACION,
+    ProductCategory.COCINA,
+    ProductCategory.HORNOS,
+    ProductCategory.PARRILLAS
+    ]; track cat) {
+      
+    <button (click)="changeCategory(cat)" [class.active]="cat === selectedCategory" >
+      {{ cat | titlecase }}
+    </button>
+    }
+  </nav>
+  <section class="search-bar">
+    <div class="search-left">
+      <h3>Encuentra tu producto</h3>
+      <p>Las mejores marcas en Productos profesional</p>
+    </div>
+
+    <div class="search-right">
+      <input type="text" [formControl]="searchControl" placeholder="Buscar por producto, marca o SKU..." />
+
+      <button type="button">
+        Buscar
+      </button>
+    </div>
+  </section>
+
+  <h1> {{ selectedCategory | titlecase }}</h1>
+
+  <section class="product-grid">
+    @for (product of filteredProducts; track product.id) {
+    <app-product-card [product]="product" (addToCart)="onAddToCart($event)">
+    </app-product-card>
+    }
+  </section>
+
+</main>

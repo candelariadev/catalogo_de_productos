@@ -1,0 +1,78 @@
+<article class="product-card" [ngClass]="product.category">
+
+   @if (product.badge) {
+    <span class="badge">
+      {{ product.label }}
+    </span>
+  }
+    <h3 class="title">{{ product.name }}</h3>
+
+
+  <div class="icon">
+    {{ getIcon(product.category) }}
+  </div>
+
+  <div class="brand">
+    <p>Marca: </p>
+    <p>{{ product.brand }}</p>
+  </div>
+  <div class="sku">
+    {{product.sku}}
+  </div>
+<div class="description">
+ {{product.description}}
+</div>
+<div class="providers">
+  @for (provider of product.providers; track $index) {
+    Provedor:
+    <span
+      class="provider"
+      [class.primary-provider]="$index === 0"
+    >
+       {{ provider.name }}
+    </span>
+  }
+</div>
+  <div class="price">
+    <span class="final">$ {{ product.price.final }}</span>
+
+    @if (product.price.discountPercentage) {
+      <span class="normal">$ {{ product.price.normal }}</span>
+      <span class="discount">
+        -{{ product.price.discountPercentage }}%
+      </span>
+    }
+  </div>
+
+<div class="select-port">
+  <div class="row">
+    <p>Elegir puerto:</p>
+
+    <select (change)="onPortChange($event)" [value]="selectedPort">
+      @for (port of ports; track port) {
+        <option [value]="port">{{ port }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="row">
+    <p>Cantidad:</p>
+
+    <div class="select quantity-selector">
+      @for (q of quantityOptions; track q) {
+        <button
+          type="button"
+          (click)="selectQuantity(q)"
+          [class.active]="q === selectedQuantity" class="quantity-option">
+          {{ q }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+  <button class="add-btn" (click)="onAddToCart()">
+    🛒 Añadir al carrito
+  </button>
+<small>Cantidad mínima: 8 unidades</small>
+</article>
